@@ -580,6 +580,11 @@ void ClientField::ShowLocationCard() {
 #endif
 	UpdateLocationCardDisplay();
 	mainGame->btnDisplayOK->setVisible(true);
+#if EDOPRO_ANDROID || EDOPRO_IOS
+	// The selection scrollbar is a separate widget; suppress it while the pile preview is on top.
+	if(mainGame->scrCardList)
+		mainGame->scrCardList->setVisible(false);
+#endif
 	mainGame->PopupElement(mainGame->wCardDisplay);
 #if EDOPRO_ANDROID || EDOPRO_IOS
 	const auto displayRect = mainGame->wCardDisplay->getAbsolutePosition();
