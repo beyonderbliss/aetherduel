@@ -575,6 +575,8 @@ void Game::Initialize() {
 	cardDisplaySquareBackground->drop();
 	cardDisplaySquareBackground->setAnchor(wCardDisplay);
 	wCardDisplay->setDrawBackground(false);
+	wCardDisplay->setDrawTitlebar(false);
+	wCardDisplay->setDraggable(false);
 	wCardDisplay->getCloseButton()->setVisible(false);
 	wCardDisplay->setVisible(false);
 	for(int i = 0; i < 5; ++i) {
